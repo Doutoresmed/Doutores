@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Doutores</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: página única em faixas brancas, verde só onde importa; traçado de ECG como assinatura */
+:root{
+  --bg:#ffffff; --surface:#f2f8f5; --line:#d6e6de; --fg:#10241c; --muted:#4d6a5e;
+  --green:#0a7a55; --green-ink:#ffffff; --green-soft:#e1f3ea; --ok:#13834f; --bad:#c0392b; --bad-soft:#fbe9e7;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1713; --surface:#12221c; --line:#23392f; --fg:#e8f3ee; --muted:#9ab8ab;
+  --green:#34c38f; --green-ink:#06231a; --green-soft:#173a2d; --ok:#4fd39a; --bad:#ff8a7a; --bad-soft:#3a1d1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1713; --surface:#12221c; --line:#23392f; --fg:#e8f3ee; --muted:#9ab8ab;
+  --green:#34c38f; --green-ink:#06231a; --green-soft:#173a2d; --ok:#4fd39a; --bad:#ff8a7a; --bad-soft:#3a1d1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:500 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.lead{color:var(--muted);max-width:62ch}
+section{padding-block:72px;border-top:1px solid var(--line)}
+section .head{display:grid;gap:12px;margin-bottom:32px}
+a{color:var(--green)}
+button,.btn{font:600 1rem var(--body);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--green);color:var(--green-ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost,button.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.tag{font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);white-space:nowrap}
+
+/* topo */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font:800 1.35rem var(--display);color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+nav{display:flex;gap:18px;overflow-x:auto;min-width:0;scrollbar-width:none;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap}
+nav a:hover{color:var(--green)}
+
+/* hero */
+.hero{padding-block:64px 40px;border-top:0}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.025em;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{font-size:1.15rem;margin-top:20px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ecg{width:100%;height:90px;margin-top:40px;display:block}
+.ecg path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:0;animation:beat 3.2s linear infinite}
+@keyframes beat{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ecg path{animation:none}}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:8px;color:var(--muted);font-size:.95rem}
+.facts b{font:700 1.4rem var(--display);color:var(--fg);display:block}
+
+/* curso */
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.mod{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.mod .num{font:500 .8rem var(--mono);color:var(--muted)}
+.mod ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.free{margin-top:28px;background:var(--surface);border-radius:16px;padding:28px;display:grid;gap:14px}
+.free .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.free p{max-width:68ch}
+.know{border-left:3px solid var(--green);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;font-size:.95rem}
+.know b{color:var(--green)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.vid{aspect-ratio:16/9;max-width:100%;border-radius:12px;background:var(--fg);color:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;overflow:hidden}
+.vid::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-30px 0 0 -23px;border-radius:50%;background:var(--green)}
+.vid::before{content:"";position:absolute;top:50%;left:50%;margin:-16px 0 0 -5px;border-left:14px solid var(--green-ink);border-top:9px solid transparent;border-bottom:9px solid transparent;z-index:1}
+.vid span{font-size:.88rem;font-weight:600;position:relative}
+.vid small{opacity:.7;font:500 .7rem var(--mono)}
+
+/* métodos */
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
+.method{display:grid;gap:8px;align-content:start}
+.method .ico{width:40px;height:40px;border-radius:10px;background:var(--green-soft);display:grid;place-items:center}
+.method p{color:var(--muted);font-size:.95rem}
+
+/* simulado */
+.quiz{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);display:grid;gap:18px;max-width:760px}
+.qtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.progress{height:6px;border-radius:99px;background:var(--surface);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);transition:width .3s}
+.qtext{font:600 1.15rem/1.45 var(--body)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);font-weight:500;padding:14px 16px;display:flex;gap:12px}
+.opt .l{font:500 .85rem var(--mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.right{border-color:var(--ok);background:var(--green-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{opacity:1;cursor:default}
+.explain{background:var(--surface);border-radius:12px;padding:16px;display:grid;gap:8px;font-size:.95rem}
+.score{font:800 3rem var(--display);color:var(--green)}
+.review{display:flex;flex-wrap:wrap;gap:10px}
+.review div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.review b{display:block;font:500 .8rem var(--mono);color:var(--green)}
+
+/* estudo + pódio */
+.study{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:16px;align-content:start;min-width:0}
+.clock{font:500 clamp(2.4rem,8vw,3.4rem) var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.goal{display:grid;gap:6px;font-size:.9rem;color:var(--muted)}
+.goal .progress{height:10px}
+.field{display:grid;gap:6px;font-size:.9rem;font-weight:500}
+input[type=text],textarea{font:400 1rem var(--body);padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:100%}
+textarea{min-height:140px;resize:vertical}
+.rules{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;text-align:center}
+.pod{display:grid;gap:6px;min-width:0}
+.pod .bar{background:var(--green-soft);border-radius:10px 10px 0 0;display:grid;place-items:center;font:800 1.5rem var(--display);color:var(--green)}
+.pod.p1 .bar{height:110px;background:var(--green);color:var(--green-ink)}
+.pod.p2 .bar{height:80px}.pod.p3 .bar{height:60px}
+.pod .nm{font-weight:600;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pt{font:500 .78rem var(--mono);color:var(--muted)}
+ol.rank{list-style:none;margin:0;padding:0;display:grid}
+ol.rank li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;align-items:center}
+ol.rank li .p{font:500 .85rem var(--mono);color:var(--muted)}
+ol.rank li.me{color:var(--green);font-weight:600}
+.empty{color:var(--muted);font-size:.93rem;background:var(--surface);border-radius:12px;padding:16px}
+.note{font-size:.85rem;color:var(--muted)}
+
+/* explique */
+.feyn{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.mic{width:64px;height:64px;border-radius:50%;padding:0;justify-content:center}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px var(--green-soft)}}
+audio{width:100%}
+
+/* comprar */
+.buy{background:var(--green);color:var(--green-ink);border-radius:20px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.buy h2{color:var(--green-ink)}
+.buy ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.price{font:800 3.2rem var(--display)}
+.pix{background:var(--bg);color:var(--fg);border-radius:14px;padding:20px;display:grid;gap:12px}
+.pix code{font:500 .95rem var(--mono);background:var(--surface);padding:10px 12px;border-radius:8px;word-break:break-all;user-select:all}
+.steps{margin:0;padding-left:20px;font-size:.92rem;display:grid;gap:4px}
+footer{padding-block:40px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+
+<header><div class="wrap">
+  <a class="logo" href="#inicio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--green)"/><path d="M11 6h4v5h5v4h-5v5h-4v-5H6v-4h5z" fill="var(--green-ink)"/></svg>Doutores</a>
+  <nav aria-label="Seções">
+    <a href="#curso">Curso</a><a href="#metodo">Método</a><a href="#simulado">Simulado</a><a href="#podio">Pódio</a><a href="#explique">Explique</a><a href="#comprar">Comprar</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+  <p class="eyebrow">Curso de medicina · do básico à clínica</p>
+  <h1 style="margin-top:14px">Aprenda medicina <em>de verdade</em>, não só para a prova.</h1>
+  <p class="lead">Aulas em vídeo, PDFs, simulados com explicação e um método que faz o conteúdo ficar na cabeça. Estude todo dia, ganhe pontos e suba no pódio com outros alunos.</p>
+  <div class="ctas"><a class="btn" href="#comprar">Quero entrar no curso</a><a class="btn ghost" href="#simulado">Fazer o simulado grátis</a></div>
+  <svg class="ecg" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H180 L200 44 L215 50 H250 L262 58 L278 8 L294 78 L306 50 H340 Q360 32 380 50 H560 L580 44 L595 50 H630 L642 58 L658 8 L674 78 L686 50 H720 Q740 32 760 50 H1000"/></svg>
+  <div class="facts"><span><b>4 módulos</b>do básico à clínica</span><span><b>2 h/dia</b>meta de estudo</span><span><b>1 ponto</b>por hora estudada</span></div>
+</div></section>
+
+<section id="curso"><div class="wrap">
+  <div class="head"><p class="eyebrow">O curso</p><h2>O que você vai estudar</h2><p class="lead">Cada aula tem vídeo, PDF para revisar, perguntas rápidas no final e um "Você sabia?" com o que os livros quase não falam.</p></div>
+  <div class="modules">
+    <div class="mod"><span class="num">Módulo 1</span><h3>Anatomia que se usa</h3><ul><li>Membros e articulações</li><li>Tórax e abdome</li><li>Anatomia de imagem</li></ul></div>
+    <div class="mod"><span class="num">Módulo 2</span><h3>Fisiologia aplicada</h3><ul><li>Cardiovascular e respiratória</li><li>Renal e ácido-base</li><li>Endócrino</li></ul></div>
+    <div class="mod"><span class="num">Módulo 3</span><h3>Semiologia</h3><ul><li>Anamnese passo a passo</li><li>Exame físico e manobras</li><li>Leitura de exames</li></ul></div>
+    <div class="mod"><span class="num">Módulo 4</span><h3>Raciocínio clínico</h3><ul><li>Casos clínicos reais</li><li>Diagnóstico diferencial</li><li>Condutas iniciais</li></ul></div>
+  </div>
+
+  <div class="free">
+    <div class="row"><span class="tag">Aula grátis</span><span class="tag">PDF incluso</span></div>
+    <h3>Como ler um hemograma em 3 minutos</h3>
+    <p>Comece pela série vermelha: hemoglobina diz se há anemia, e o VCM diz o tipo. VCM baixo (menor que 80 fL) aponta para falta de ferro; VCM alto (maior que 100 fL) faz pensar em falta de vitamina B12 ou ácido fólico. Depois olhe os leucócitos: muitos neutrófilos sugerem infecção bacteriana, e muitos linfócitos sugerem vírus. Por último, as plaquetas, que normalmente ficam entre 150 mil e 450 mil.</p>
+    <p class="know"><b>Você sabia?</b> O RDW, que quase ninguém olha, ajuda a separar anemia ferropriva (RDW alto) de talassemia menor (RDW normal), mesmo com VCM baixo nas duas.</p>
+  </div>
+
+  <div class="videos" aria-label="Aulas em vídeo">
+    <div class="vid"><small>12 min · grátis</small><span>Hemograma na prática</span></div>
+    <div class="vid"><small>18 min</small><span>Joelho: as manobras do exame físico</span></div>
+    <div class="vid"><small>15 min</small><span>Ciclo cardíaco sem decoreba</span></div>
+  </div>
+  <p class="note" style="margin-top:10px">Os vídeos ficam no YouTube como "não listado" e abrem por link.</p>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+  <div class="head"><p class="eyebrow">Como você aprende</p><h2>Um método feito para não esquecer</h2><p class="lead">Reler a apostila dá a sensação de que você sabe. Estas técnicas fazem você saber mesmo.</p></div>
+  <div class="methods">
+    <div class="method"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Recordação ativa</h3><p>No fim de cada aula, perguntas rápidas sem olhar o material. Tentar lembrar é o que grava.</p></div>
+    <div class="method"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Revisão espaçada</h3><p>O site te lembra de revisar em 1, 7 e 30 dias, bem quando você ia esquecer.</p></div>
+    <div class="method"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Técnica Feynman falada</h3><p>Explique a matéria com a sua voz, como se fosse para uma criança. Se travou, achou o ponto fraco.</p></div>
+    <div class="method"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg></div><h3>Casos clínicos</h3><p>Toda teoria vem ligada a um paciente. Assim você lembra do caso, e o caso puxa a matéria.</p></div>
+  </div>
+</div></section>
+
+<section id="simulado"><div class="wrap">
+  <div class="head"><p class="eyebrow">Simulado grátis</p><h2>Teste o que você sabe</h2><p class="lead">Cada questão vem com a explicação. No fim, o site monta sua agenda de revisão.</p></div>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section id="podio"><div class="wrap">
+  <div class="head"><p class="eyebrow">Estudo diário e pódio</p><h2>Estude, pontue, suba no pódio</h2><p class="lead">Ligue o cronômetro quando começar a estudar. Cada hora completa vale 1 ponto, e a meta é de 2 horas por dia.</p></div>
+  <div class="study">
+    <div class="panel">
+      <label class="field" for="nick">Seu nome no ranking<input type="text" id="nick" maxlength="24" placeholder="Ex.: Dr. Guilherme"></label>
+      <div class="clock" id="clock">00:00:00</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="startBtn">Começar a estudar</button><button class="ghost" id="stopBtn" disabled>Pausar</button></div>
+      <div class="goal"><div style="display:flex;justify-content:space-between"><span>Meta de hoje</span><span id="goalTxt">0 de 120 min</span></div><div class="progress"><i id="goalBar" style="width:0%"></i></div></div>
+      <div class="rules"><span>1 hora = 1 ponto</span><span>Meta: 2 h por dia</span><span>Seus pontos: <b id="myPts">0</b></span></div>
+      <p class="note" id="saveNote">Entre na sua conta para salvar os pontos no ranking.</p>
+    </div>
+    <div class="panel">
+      <h3>Pódio dos Doutores</h3>
+      <div id="podiumBox"></div>
+      <ol class="rank" id="rankList"></ol>
+      <p class="note">Prêmio da semana: o 1º lugar ganha um mês de curso grátis.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="explique"><div class="wrap">
+  <div class="head"><p class="eyebrow">Explique com a sua voz</p><h2>Ensinar é o jeito mais rápido de aprender</h2><p class="lead">Escolha um tema, aperte o microfone e explique em voz alta. O texto aparece aqui para você ver onde ficou confuso.</p></div>
+  <div class="feyn">
+    <div class="panel">
+      <label class="field" for="topic">Tema de hoje<input type="text" id="topic" value="Por que a fratura do úmero pode causar mão caída?"></label>
+      <div style="display:flex;align-items:center;gap:14px"><button class="mic" id="micBtn" aria-label="Falar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><span id="micState" class="note">Aperte para falar</span></div>
+      <label class="field" for="explText">Sua explicação<textarea id="explText" placeholder="Fale ou escreva aqui, com palavras simples."></textarea></label>
+    </div>
+    <div class="panel">
+      <h3>Prefere gravar o áudio?</h3>
+      <p class="note">Grave pelo gravador do celular e escolha o arquivo. Depois escute e veja se você entenderia a sua própria explicação.</p>
+      <label class="btn ghost" for="audioFile" style="justify-self:start">Escolher áudio</label>
+      <input type="file" id="audioFile" accept="audio/*" capture hidden>
+      <audio id="player" controls hidden></audio>
+      <div class="explain"><b>Checklist da boa explicação</b><span>Usei palavras simples, sem jargão?</span><span>Dei um exemplo de paciente?</span><span>Consegui dizer o porquê, e não só o quê?</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="comprar"><div class="wrap">
+  <div class="buy">
+    <div style="display:grid;gap:16px;align-content:start">
+      <p class="eyebrow" style="color:var(--green-ink);opacity:.8">Acesso completo</p>
+      <h2>Entre para os Doutores</h2>
+      <ul><li>Todos os módulos em vídeo</li><li>PDFs para baixar e revisar</li><li>Simulados completos com explicação</li><li>Ranking, pódio e prêmios semanais</li><li>Instale no celular como aplicativo</li></ul>
+      <div><div class="price">R$ 97</div><span style="opacity:.8">valor de exemplo · pagamento único</span></div>
+    </div>
+    <div class="pix">
+      <h3>Pague com Pix</h3>
+      <p class="note">Chave Pix</p>
+      <code id="pixKey">coloque-sua-chave-pix-aqui</code>
+      <button id="copyPix">Copiar chave Pix</button>
+      <ol class="steps"><li>Faça o Pix com o valor do curso.</li><li>Envie o comprovante pelo WhatsApp ou Instagram.</li><li>Você recebe o acesso em até 24 horas.</li></ol>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Doutores · curso de medicina</span><span>Conteúdo educativo. Não substitui orientação médica.</span></div></footer>
+
+<script>
+// ---------- Simulado (questões de exemplo: troque pelas suas) ----------
+const Q=[
+ {q:"Paciente com fratura da diáfise do úmero não consegue estender o punho. Qual nervo foi lesado?",o:["Nervo mediano","Nervo ulnar","Nervo radial","Nervo axilar"],a:2,e:"O nervo radial passa pelo sulco do nervo radial, colado na diáfise do úmero. A lesão causa a mão caída.",k:"A maioria dessas lesões melhora sozinha em alguns meses, porque o nervo costuma ser só estirado, não cortado."},
+ {q:"O teste de Lachman avalia principalmente qual estrutura do joelho?",o:["Menisco medial","Ligamento cruzado anterior","Ligamento colateral lateral","Tendão patelar"],a:1,e:"No Lachman, com o joelho a 20–30° de flexão, puxa-se a tíbia para frente. Se ela anda demais, o LCA está rompido.",k:"O Lachman é mais sensível que a gaveta anterior, principalmente logo depois da lesão."},
+ {q:"Qual é o principal músculo da inspiração tranquila?",o:["Intercostais internos","Diafragma","Esternocleidomastoideo","Reto do abdome"],a:1,e:"Ao contrair, o diafragma desce e aumenta o volume do tórax. Isso puxa o ar para dentro.",k:"O diafragma é inervado pelo nervo frênico (C3, C4, C5). Por isso a dor no ombro pode vir de irritação do diafragma."},
+ {q:"Qual item NÃO faz parte da tríade de Virchow?",o:["Estase sanguínea","Lesão endotelial","Hipercoagulabilidade","Hipertensão arterial"],a:3,e:"A tríade de Virchow explica a trombose: fluxo parado, parede lesada e sangue que coagula fácil.",k:"Pós-operatório de ortopedia, como prótese de quadril, junta os três fatores. Por isso se faz profilaxia de trombose."},
+ {q:"Anemia com VCM baixo e RDW alto sugere, em primeiro lugar:",o:["Anemia ferropriva","Deficiência de B12","Anemia aplásica","Talassemia menor"],a:0,e:"Falta de ferro gera hemácias pequenas e de tamanhos variados, por isso VCM baixo com RDW alto.",k:"Na talassemia menor, as hemácias são pequenas, mas parecidas entre si, e o RDW costuma ser normal."}
+];
+let qi=0,hits=0,answered=false;const quiz=document.getElementById('quiz');
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function fmtDate(d){return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}
+function renderQ(){
+ quiz.replaceChildren();answered=false;
+ if(qi>=Q.length){
+  quiz.append(el('p','eyebrow','Resultado'),el('div','score',hits+' de '+Q.length));
+  quiz.append(el('p','lead',hits>=4?'Mandou bem! Agora revise para não esquecer.':'Bom começo. As explicações acima mostram onde focar.'));
+  quiz.append(el('h3',null,'Sua agenda de revisão'));
+  const r=el('div','review');[1,7,30].forEach(n=>{const d=new Date();d.setDate(d.getDate()+n);const b=el('div');b.append(el('b',null,'+'+n+(n>1?' dias':' dia')),document.createTextNode(fmtDate(d)));r.append(b)});
+  quiz.append(r);const again=el('button','ghost','Refazer simulado');again.style.justifySelf='start';again.onclick=()=>{qi=0;hits=0;renderQ()};quiz.append(again);return}
+ const it=Q[qi];
+ const top=el('div','qtop');top.append(el('span','tag','Questão '+(qi+1)+' de '+Q.length),el('span','note','Questões de exemplo'));
+ const pr=el('div','progress');const bar=el('i');bar.style.width=(qi/Q.length*100)+'%';pr.append(bar);
+ quiz.append(top,pr,el('p','qtext',it.q));
+ const opts=el('div','opts');
+ it.o.forEach((t,i)=>{const b=el('button','opt');b.append(el('span','l','ABCD'[i])),b.append(document.createTextNode(t));b.onclick=()=>pick(i,opts);opts.append(b)});
+ quiz.append(opts);
+}
+function pick(i,opts){
+ if(answered)return;answered=true;const it=Q[qi];const bs=[...opts.children];
+ bs.forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+ if(i===it.a)hits++;
+ const ex=el('div','explain');ex.append(el('b',null,i===it.a?'Certo!':'Não foi dessa vez.'),el('span',null,it.e));
+ const k=el('p','know');k.append(el('b',null,'Você sabia? '),document.createTextNode(it.k));ex.append(k);
+ const nx=el('button',null,qi<Q.length-1?'Próxima questão':'Ver resultado');nx.style.justifySelf='start';nx.onclick=()=>{qi++;renderQ()};ex.append(nx);
+ quiz.append(ex);nx.focus();
+}
+renderQ();
+
+// ---------- Cronômetro e pódio ----------
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let db=null,uid=null,myRef=null,me={nome:'',pontos:0,minutosHoje:0,dia:today(),minutosTotais:0};
+let running=false,startAt=0,sessionSec=0,timer=null,lastSaveMin=0;
+function pad(n){return String(n).padStart(2,'0')}
+function showClock(){const s=sessionSec+(running?Math.floor((Date.now()-startAt)/1000):0);$('clock').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);return s}
+function liveMinutes(){return Math.floor(showClock()/60)}
+function showGoal(){const m=me.minutosHoje+liveMinutes()-lastSaveMin;const pct=Math.min(100,m/120*100);$('goalBar').style.width=pct+'%';$('goalTxt').textContent=(m>=120?'Meta batida! ':'')+m+' de 120 min';$('myPts').textContent=me.pontos}
+function tick(){showClock();const m=liveMinutes();if(m-lastSaveMin>=5)save();showGoal()}
+async function save(){
+ const m=liveMinutes();const add=m-lastSaveMin;if(add<=0&&!me._dirty)return;lastSaveMin=m;
+ if(me.dia!==today()){me.dia=today();me.minutosHoje=0}
+ me.minutosHoje+=add;me.minutosTotais+=add;me.pontos=Math.floor(me.minutosTotais/60);me.nome=($('nick').value.trim()||'Aluno').slice(0,24);me._dirty=false;
+ showGoal();
+ if(myRef){try{const {_dirty,...body}=me;await myRef.set({...body,atualizado:Date.now()})}catch(e){$('saveNote').textContent='Não deu para salvar agora. Seus minutos continuam contando.'}}
+}
+$('startBtn').onclick=()=>{if(running)return;running=true;startAt=Date.now();timer=setInterval(tick,1000);$('startBtn').disabled=true;$('stopBtn').disabled=false};
+$('stopBtn').onclick=()=>{if(!running)return;sessionSec+=Math.floor((Date.now()-startAt)/1000);running=false;clearInterval(timer);$('startBtn').disabled=false;$('stopBtn').disabled=true;$('startBtn').textContent='Continuar';save()};
+$('nick').addEventListener('change',()=>{me._dirty=true;save()});
+
+function renderRank(rows){
+ const pb=$('podiumBox'),rl=$('rankList');pb.replaceChildren();rl.replaceChildren();
+ if(!rows.length){pb.append(el('div','empty','Ninguém pontuou ainda. Ligue o cronômetro e seja o primeiro no pódio.'));return}
+ const pod=el('div','podium');[1,0,2].forEach(i=>{const r=rows[i];const d=el('div','pod p'+(i+1));if(r){d.append(el('span','nm',r.nome||'Aluno'),el('span','pt',r.pontos+' pts'),el('div','bar',String(i+1)))}pod.append(d)});pb.append(pod);
+ rows.slice(3).forEach((r,i)=>{const li=el('li',r.id===uid?'me':'');li.append(el('span','p',(i+4)+'º'),el('span',null,r.nome||'Aluno'),el('span','p',r.pontos+' pts'));rl.append(li)});
+}
+renderRank([]);
+
+(async()=>{
+ try{
+  const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+  if(!d||!u)return;db=d;uid=await u.id();if(!uid)return;
+  myRef=db.collection('ranking').doc(uid);
+  $('saveNote').textContent='Seus pontos são salvos no ranking automaticamente.';
+  try{const s=await myRef.get();if(s.exists){const x=s.data();me={...me,...x};if(me.dia!==today()){me.dia=today();me.minutosHoje=0}if(x.nome)$('nick').value=x.nome;showGoal()}}catch(e){}
+  const t=setTimeout(()=>{$('saveNote').textContent='O ranking está demorando para carregar.'},10000);
+  db.collection('ranking').orderBy('pontos','desc').limit(20).onSnapshot(snap=>{clearTimeout(t);renderRank(snap.docs.map(x=>({id:x.id,...x.data()})))},()=>clearTimeout(t));
+ }catch(e){}
+})();
+
+// ---------- Explique com a voz ----------
+let dict=null,listening=false;
+(async()=>{try{dict=await window.claude?.use?.('dictation')}catch(e){}
+ if(!dict){$('micBtn').hidden=true;$('micState').textContent='Microfone indisponível aqui. Escreva sua explicação ou envie um áudio.';return}
+ const box=$('explText');let base='';
+ dict.onPartial(({text})=>{box.value=base+text});
+ dict.onFinal(({text})=>{base=base+text+' ';box.value=base});
+ dict.onState(({state})=>{listening=state==='listening';$('micBtn').classList.toggle('on',listening);$('micState').textContent=listening?'Ouvindo… aperte de novo para parar':'Aperte para falar';if(!listening)base=box.value?box.value.trimEnd()+' ':''});
+ $('micBtn').onclick=()=>{if(listening){dict.stop().catch(()=>{});return}base=box.value?box.value.trimEnd()+' ':'';dict.start().catch(e=>{$('micState').textContent=e&&e.code==='not_granted'?'Sem permissão do microfone. Você pode escrever.':'Não deu para ligar o microfone. Tente de novo.'})};
+})();
+$('audioFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('player');p.src=URL.createObjectURL(f);p.hidden=false};
+
+// ---------- Pix ----------
+$('copyPix').onclick=()=>{const t=$('pixKey').textContent;navigator.clipboard.writeText(t).then(()=>{$('copyPix').textContent='Chave copiada'},()=>{const r=document.createRange();r.selectNodeContents($('pixKey'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyPix').textContent='Selecionada: copie manualmente'})};
+</script>
+
+</body>
+</html>
